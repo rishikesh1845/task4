@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A real-time weather dashboard built with asynchronous JavaScript and REST APIs.">
+  <title>SkyCast | Weather Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard" aria-labelledby="app-title">
+    <header class="hero">
+      <p class="eyebrow">Live weather dashboard</p>
+      <h1 id="app-title">SkyCast</h1>
+      <p>Accurate weather information for wherever you are headed.</p>
+      <form id="search-form" class="search-form" role="search">
+        <label class="screen-reader-text" for="city-input">Search for a city</label>
+        <input id="city-input" type="search" name="city" placeholder="Search a city, e.g. Hyderabad" autocomplete="off" required>
+        <button type="submit">Search <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="search-error" class="error-message" role="alert" hidden></p>
+    </header>
+
+    <section id="weather-content" class="weather-content" aria-live="polite" aria-busy="true">
+      <div id="loading-state" class="state-message"><span class="spinner" aria-hidden="true"></span><p>Loading weather data…</p></div>
+      <div id="weather-display" hidden>
+        <div class="location-row"><div><p id="location-country" class="eyebrow"></p><h2 id="location-name"></h2></div><p id="updated-time" class="updated"></p></div>
+        <article class="current-weather" aria-labelledby="condition-title"><div><p id="weather-icon" class="weather-icon" aria-hidden="true"></p><p id="condition-title" class="condition"></p></div><div class="temperature"><span id="temperature"></span><sup>°C</sup></div><p id="feels-like" class="feels-like"></p></article>
+        <section class="metrics-grid" aria-label="Current weather metrics"><article class="metric"><span aria-hidden="true">💧</span><div><p>Humidity</p><strong id="humidity"></strong></div></article><article class="metric"><span aria-hidden="true">〰</span><div><p>Wind speed</p><strong id="wind-speed"></strong></div></article><article class="metric"><span aria-hidden="true">◉</span><div><p>Wind direction</p><strong id="wind-direction"></strong></div></article></section>
+      </div>
+      <div id="empty-state" class="state-message" hidden><span aria-hidden="true">☁</span><p>Search for a city to see its current weather.</p></div>
+    </section>
+    <footer><p>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo <span class="screen-reader-text">(opens in a new tab)</span></a>.</p></footer>
+  </main>
+</body>
+</html>
